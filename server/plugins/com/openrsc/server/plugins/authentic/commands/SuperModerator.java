@@ -537,17 +537,17 @@ public final class SuperModerator implements CommandTrigger {
 			time = player.isAdmin() ? -1 : 60;
 		}
 
-		if (time == 0 && !player.isAdmin()) {
+		if (time == 0 && !player.isSuperMod()) {
 			player.message(messagePrefix + "You are not allowed to unban users.");
 			return;
 		}
 
-		if (time == -1 && !player.isAdmin()) {
+		if (time == -1 && !player.isSuperMod()) {
 			player.message(messagePrefix + "You are not allowed to permanently ban users.");
 			return;
 		}
 
-		if (time > 1440 && !player.isAdmin()) {
+		if (time > 1440 && !player.isSuperMod()) {
 			player.message(messagePrefix + "You are not allowed to ban for more than a day.");
 			return;
 		}
